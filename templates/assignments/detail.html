@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ req.title }}</h1>
+<p class="text-muted">From {{ req.student.display_name }}</p>
+<p>{{ req.question }}</p>
+{% if req.file %}<p><a href="{{ req.file.url }}">Download attachment</a></p>{% endif %}
+<hr>
+<h5>Responses</h5>
+{% for r in req.responses.all %}
+  <div class="border rounded p-2 mb-2"><strong>{{ r.author.display_name }}</strong><p class="mb-0">{{ r.body }}</p></div>
+{% empty %}<p class="text-muted">No responses yet.</p>{% endfor %}
+{% if user.is_staff or user.role == 'teacher' or user.role == 'admin' %}
+  <a class="btn btn-primary" href="{% url 'assignments:reply' req.pk %}">Reply</a>
+{% endif %}
+{% endblock %}

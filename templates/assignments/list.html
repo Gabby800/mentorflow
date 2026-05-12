@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Assignment help — MentorGlow{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mg-page-title mb-1">Assignment help</h1>
+    <p class="text-muted small mb-0">Upload briefs and get structured feedback from mentors.</p>
+  </div>
+  <a class="btn btn-primary rounded-pill px-4" href="{% url 'assignments:create' %}"><i class="bi bi-plus-lg me-1"></i>New request</a>
+</div>
+<div class="vstack gap-3">
+  {% for r in requests %}
+    <a class="mg-comment-card text-decoration-none text-body d-flex gap-3 align-items-center" href="{% url 'assignments:detail' r.pk %}">
+      <div class="rounded-3 bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;">
+        <i class="bi bi-file-earmark-text fs-5"></i>
+      </div>
+      <div class="flex-grow-1 min-w-0">
+        <div class="fw-bold text-truncate">{{ r.title }}</div>
+        <div class="small text-muted">{{ r.student.display_name }}</div>
+      </div>
+      <i class="bi bi-chevron-right text-muted"></i>
+    </a>
+  {% empty %}
+    {% url 'assignments:create' as ac %}
+    {% include "partials/empty_state.html" with icon="bi-inbox" title="No requests yet" message="Start your first assignment help thread — PDF, Word, or images supported." action_url=ac action_label="Create request" %}
+  {% endfor %}
+</div>
+{% include "pagination.html" %}
+{% endblock %}

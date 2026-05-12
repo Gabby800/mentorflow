@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ thread.subject }}</h1>
+<div class="vstack gap-2">
+  {% for m in thread.messages.all %}
+    <div class="border rounded p-2"><strong>{{ m.sender.display_name }}</strong><p class="mb-0">{{ m.body|linebreaks }}</p><div class="small text-muted">{{ m.created_at }}</div></div>
+  {% endfor %}
+</div>
+<form method="post" action="{% url 'support:reply' thread.pk %}" class="mt-3">{% csrf_token %}
+  <textarea name="body" class="form-control" rows="3" required></textarea>
+  <button class="btn btn-primary mt-2">Send reply</button>
+</form>
+{% endblock %}

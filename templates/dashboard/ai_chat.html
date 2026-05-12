@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}AI tutor — MentorGlow{% endblock %}
+{% block content %}
+<h1>AI tutor</h1>
+<p class="text-muted small">Optional OpenAI integration. Without <code>OPENAI_API_KEY</code>, a demo message is shown.</p>
+<form method="post" class="mb-3">{% csrf_token %}
+  <label class="form-label">Your question</label>
+  <textarea name="message" class="form-control" rows="3" required></textarea>
+  <button class="btn btn-primary mt-2" type="submit">Ask</button>
+</form>
+{% if reply %}
+<div class="card"><div class="card-body"><pre class="mb-0" style="white-space:pre-wrap;">{{ reply }}</pre></div></div>
+{% endif %}
+{% endblock %}

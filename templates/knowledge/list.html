@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Q&amp;A — MentorGlow{% endblock %}
+{% block content %}
+<div class="rounded-4 overflow-hidden mb-4 position-relative" style="min-height: 160px;">
+  <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
+  <div class="position-relative p-4 text-white" style="background: linear-gradient(90deg, rgba(15,23,42,0.92), rgba(13,148,136,0.5)); min-height: 160px;">
+    <h1 class="h3 fw-bold mb-2">Suggested Q&amp;A</h1>
+    <p class="mb-0 small text-white-50 col-lg-7">Curated answers by subject — bookmark what you need for exams.</p>
+  </div>
+</div>
+<form class="card mg-card border-0 p-3 mb-4" method="get">
+  <div class="row g-2">
+    <div class="col-md-6">
+      <input class="form-control rounded-3" name="q" placeholder="Search questions or answers…" value="{{ request.GET.q }}">
+    </div>
+    <div class="col-md-4">
+      <select class="form-select rounded-3" name="subject">
+        <option value="">All subjects</option>
+        {% for s in subjects %}<option value="{{ s }}" {% if request.GET.subject == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button type="submit" class="btn btn-primary rounded-3">Search</button>
+    </div>
+  </div>
+</form>
+{% if user.is_staff or user.role == 'teacher' or user.role == 'admin' %}
+  <a class="btn btn-primary rounded-pill mb-4" href="{% url 'knowledge:create' %}"><i class="bi bi-plus-lg me-1"></i>Add Q&amp;A</a>
+{% endif %}
+<div class="row g-3">
+  {% for e in entries %}
+    <div class="col-md-6">
+      <article class="card mg-card border-0 h-100 p-4">
+        <span class="badge bg-secondary-subtle text-secondary rounded-pill mb-2">{{ e.subject }}</span>
+        <h2 class="h6 fw-bold"><a class="text-decoration-none text-body" href="{% url 'knowledge:detail' e.pk %}">{{ e.question|truncatewords:16 }}</a></h2>
+        <p class="small text-muted mb-0">{{ e.answer|truncatewords:20 }}</p>
+      </article>
+    </div>
+  {% empty %}
+    <div class="col-12">{% include "partials/empty_state.html" with icon="bi-patch-question" title="No entries yet" message="Mentors can publish canonical Q&amp;A pairs for your subjects." %}</div>
+  {% endfor %}
+</div>
+{% include "pagination.html" %}
+{% endblock %}

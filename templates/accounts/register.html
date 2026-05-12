@@ -1,0 +1,18 @@
+{% extends "accounts/base_auth.html" %}
+{% block title %}Create account — MentorGlow{% endblock %}
+{% block auth_inner %}
+<h1 class="h3 fw-bold mb-1">Join MentorGlow</h1>
+<p class="text-muted mb-4">Free access to mentors, materials, and your learning community.</p>
+<form method="post" class="mg-form" novalidate>{% csrf_token %}
+  {% for field in form %}
+    <div class="form-floating mb-3">
+      {{ field }}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors }}</div>{% endif %}
+    </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold mb-2">Create account</button>
+  <p class="small text-muted text-center mb-0">By registering you agree to respectful participation in sessions and forums.</p>
+</form>
+<p class="text-center text-muted small mt-4 mb-0">Already have an account? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Mentor desk — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item active" aria-current="page">Mentor desk</li>
+  </ol>
+</nav>
+<div class="row g-4 align-items-center mb-4">
+  <div class="col-lg-7">
+    <h1 class="h3 fw-bold mg-page-title mb-2">Your teaching command center</h1>
+    <p class="text-muted mb-0">Approve bookings, answer assignment threads, and publish new materials for your cohort.</p>
+  </div>
+  <div class="col-lg-5 text-lg-end">
+    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="" class="rounded-4 shadow w-100 d-none d-lg-inline-block" style="max-height: 160px; object-fit: cover;">
+  </div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-4">
+    <div class="mg-stat-card h-100 text-center p-4">
+      <i class="bi bi-inboxes fs-2 text-primary d-block mb-2" aria-hidden="true"></i>
+      <div class="text-muted small">Open assignment threads</div>
+      <div class="mg-stat-value">{{ pending_assignments }}</div>
+      <a class="btn btn-sm btn-outline-primary rounded-pill mt-2" href="{% url 'assignments:list' %}">Open inbox</a>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-4">
+    <div class="mg-stat-card h-100 text-center p-4">
+      <i class="bi bi-hourglass-split fs-2 text-primary d-block mb-2" aria-hidden="true"></i>
+      <div class="text-muted small">Pending booking requests</div>
+      <div class="mg-stat-value">{{ pending_bookings }}</div>
+      <a class="btn btn-sm btn-outline-primary rounded-pill mt-2" href="{% url 'bookings:manage' %}">Review queue</a>
+    </div>
+  </div>
+  <div class="col-sm-12 col-xl-4">
+    <div class="mg-stat-card h-100 text-center p-4 d-flex flex-column justify-content-center">
+      <i class="bi bi-cloud-upload fs-2 text-primary d-block mb-2" aria-hidden="true"></i>
+      <div class="text-muted small mb-2">Share new learning assets</div>
+      <a class="btn btn-primary rounded-pill" href="{% url 'resources:upload' %}">Upload resource</a>
+    </div>
+  </div>
+</div>
+<div class="card mg-card border-0 p-4">
+  <h2 class="h6 fw-bold mb-3">Recommended next steps</h2>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="border rounded-4 p-3 h-100 bg-body-secondary bg-opacity-25">
+        <strong class="d-block mb-1">Calendar hygiene</strong>
+        <span class="small text-muted">Add availability so students see fresh slots.</span>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="border rounded-4 p-3 h-100 bg-body-secondary bg-opacity-25">
+        <strong class="d-block mb-1">Forum pulse</strong>
+        <span class="small text-muted">Clear moderation queue for healthy discussion.</span>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="border rounded-4 p-3 h-100 bg-body-secondary bg-opacity-25">
+        <strong class="d-block mb-1">Library freshness</strong>
+        <span class="small text-muted">Upload past papers before exam season.</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ quiz.title }}</h1>
+<form method="post">{% csrf_token %}
+  {% for q in questions %}
+    <fieldset class="mb-3">
+      <legend class="fs-6">{{ q.prompt }}</legend>
+      <label class="d-block"><input type="radio" name="q_{{ q.pk }}" value="a" required> {{ q.choice_a }}</label>
+      <label class="d-block"><input type="radio" name="q_{{ q.pk }}" value="b"> {{ q.choice_b }}</label>
+      {% if q.choice_c %}<label class="d-block"><input type="radio" name="q_{{ q.pk }}" value="c"> {{ q.choice_c }}</label>{% endif %}
+      {% if q.choice_d %}<label class="d-block"><input type="radio" name="q_{{ q.pk }}" value="d"> {{ q.choice_d }}</label>{% endif %}
+    </fieldset>
+  {% empty %}<p>No questions linked.</p>{% endfor %}
+  <button class="btn btn-primary" type="submit">Submit</button>
+</form>
+{% endblock %}

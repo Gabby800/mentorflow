@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Study planner</h1>
+<a class="btn btn-primary mb-2" href="{% url 'learning:planner_create' %}">Add task</a>
+<ul class="list-group">
+  {% for i in items %}
+    <li class="list-group-item d-flex justify-content-between"><span>{{ i.title }} — due {{ i.due }}</span>{% if i.done %}<span class="badge bg-success">Done</span>{% endif %}</li>
+  {% empty %}<li class="list-group-item">No tasks.</li>{% endfor %}
+</ul>
+{% endblock %}

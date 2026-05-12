@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}MentorGlow — Learn brighter{% endblock %}
+{% block content %}
+<section class="mg-hero mb-5">
+  <div class="row g-4 align-items-center mg-hero-inner">
+    <div class="col-lg-7">
+      <span class="badge bg-white bg-opacity-25 text-white rounded-pill px-3 py-2 small mb-3 d-inline-block">100% free · No payments</span>
+      <h1 class="display-5 fw-bold mb-3">The modern hub for mentoring &amp; coursework</h1>
+      <p class="lead mb-4">Book live consultations, join HD video sessions, download curated materials, and learn alongside peers — built like premium EdTech, priced for access.</p>
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        {% if user.is_authenticated %}
+          <a class="btn mg-btn-light btn-lg" href="{% url 'bookings:calendar' %}"><i class="bi bi-calendar2-check me-2"></i>Book a session</a>
+          <a class="btn btn-outline-light btn-lg rounded-pill" href="{% url 'resources:list' %}">Browse library</a>
+        {% else %}
+          <a class="btn mg-btn-light btn-lg" href="{% url 'accounts:register' %}"><i class="bi bi-person-plus me-2"></i>Get started free</a>
+          <a class="btn btn-outline-light btn-lg rounded-pill" href="{% url 'accounts:login' %}">Staff sign in</a>
+        {% endif %}
+      </div>
+      <div class="d-flex flex-wrap gap-4 small text-white-50">
+        <span><i class="bi bi-camera-video me-1"></i>Jitsi video</span>
+        <span><i class="bi bi-shield-lock me-1"></i>Secure auth</span>
+        <span><i class="bi bi-journal-richtext me-1"></i>Assignments</span>
+      </div>
+    </div>
+    <div class="col-lg-5 d-none d-lg-block">
+      <div class="rounded-4 overflow-hidden shadow-lg border border-white border-opacity-25" style="max-height: 320px;">
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900&q=85" alt="Students collaborating" class="w-100 h-100 object-fit-cover" loading="lazy" style="min-height: 280px; object-fit: cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-4 mb-5">
+  <div class="col-md-4">
+    <div class="card mg-card border-0 h-100 p-4">
+      <div class="rounded-3 mg-img-placeholder mb-3 overflow-hidden" style="height: 120px;">
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80" alt="" class="w-100 h-100 object-fit-cover opacity-75" loading="lazy" style="object-fit: cover;">
+      </div>
+      <h3 class="h5 fw-bold">Office hours, reimagined</h3>
+      <p class="text-muted small mb-3">Request slots, get approvals, and launch a branded Jitsi room in one click.</p>
+      <a class="stretched-link text-decoration-none fw-semibold text-primary" href="{% url 'bookings:calendar' %}">View calendar <i class="bi bi-arrow-right-short"></i></a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card mg-card border-0 h-100 p-4">
+      <div class="rounded-3 mg-img-placeholder mb-3 overflow-hidden" style="height: 120px;">
+        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&q=80" alt="" class="w-100 h-100 object-fit-cover opacity-75" loading="lazy" style="object-fit: cover;">
+      </div>
+      <h3 class="h5 fw-bold">Library &amp; past papers</h3>
+      <p class="text-muted small mb-3">Textbooks, notes, and media with search, filters, and tracked downloads.</p>
+      <a class="stretched-link text-decoration-none fw-semibold text-primary" href="{% url 'resources:list' %}">Open library <i class="bi bi-arrow-right-short"></i></a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card mg-card border-0 h-100 p-4">
+      <div class="rounded-3 mg-img-placeholder mb-3 overflow-hidden" style="height: 120px;">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="" class="w-100 h-100 object-fit-cover opacity-75" loading="lazy" style="object-fit: cover;">
+      </div>
+      <h3 class="h5 fw-bold">Forum &amp; Q&amp;A</h3>
+      <p class="text-muted small mb-3">Threaded discussions, likes, reports, and staff moderation tools.</p>
+      <a class="stretched-link text-decoration-none fw-semibold text-primary" href="{% url 'forum:list' %}">Join discussions <i class="bi bi-arrow-right-short"></i></a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 align-items-center">
+  <div class="col-lg-6 order-lg-2">
+    <div class="rounded-4 overflow-hidden shadow mg-card border-0">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1000&q=80" alt="Learning environment" class="w-100" loading="lazy" style="max-height: 340px; object-fit: cover;">
+    </div>
+  </div>
+  <div class="col-lg-6 order-lg-1">
+    <h2 class="h3 fw-bold mb-3">Designed for focus</h2>
+    <p class="text-muted mb-4">Dark mode, accessible components, and dashboards tuned for students and staff — without losing the warmth of a real classroom.</p>
+    <ul class="list-unstyled d-grid gap-2 small">
+      <li class="d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-primary mt-1"></i><span>Assignment uploads with mentor replies</span></li>
+      <li class="d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-primary mt-1"></i><span>Quizzes, planner, notes, and AI helpers</span></li>
+      <li class="d-flex align-items-start gap-2"><i class="bi bi-check-circle-fill text-primary mt-1"></i><span>Live support threads for your cohort</span></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

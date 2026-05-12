@@ -1,0 +1,44 @@
+{% load static %}
+<aside class="mg-sidebar d-none d-md-flex flex-column p-3">
+  <div class="mb-4">
+    <a class="mg-sidebar-brand" href="{% url 'dashboard:home' %}">
+      <span class="mg-logo-dot" aria-hidden="true"></span>
+      MentorGlow
+    </a>
+    <p class="small mb-0 mt-2" style="color: var(--mg-sidebar-muted); padding-left: 0.15rem;">Learn without limits</p>
+  </div>
+  <nav class="nav flex-column gap-1 mg-sidebar-nav flex-grow-1">
+    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'dashboard:home' %}"><i class="bi bi-house-door" aria-hidden="true"></i> Home</a>
+    {% if user.is_authenticated %}
+      <a class="nav-link" href="{% url 'dashboard:student_home' %}"><i class="bi bi-speedometer2" aria-hidden="true"></i> Student hub</a>
+      <a class="nav-link" href="{% url 'bookings:calendar' %}"><i class="bi bi-calendar-event" aria-hidden="true"></i> Bookings</a>
+      <a class="nav-link" href="{% url 'assignments:list' %}"><i class="bi bi-journal-text" aria-hidden="true"></i> Assignment help</a>
+      <a class="nav-link" href="{% url 'resources:list' %}"><i class="bi bi-collection" aria-hidden="true"></i> Library</a>
+      <a class="nav-link" href="{% url 'knowledge:list' %}"><i class="bi bi-patch-question" aria-hidden="true"></i> Q&amp;A</a>
+      <a class="nav-link" href="{% url 'forum:list' %}"><i class="bi bi-chat-dots" aria-hidden="true"></i> Forum</a>
+      <a class="nav-link" href="{% url 'learning:quiz_list' %}"><i class="bi bi-trophy" aria-hidden="true"></i> Quizzes</a>
+      <a class="nav-link" href="{% url 'support:list' %}"><i class="bi bi-headset" aria-hidden="true"></i> Live support</a>
+      <a class="nav-link" href="{% url 'dashboard:ai_chat' %}"><i class="bi bi-stars" aria-hidden="true"></i> AI tutor</a>
+      <a class="nav-link" href="{% url 'dashboard:ai_feedback' %}"><i class="bi bi-magic" aria-hidden="true"></i> AI feedback</a>
+      {% if user.is_staff or user.role == 'teacher' or user.role == 'admin' %}
+        <div class="mg-sidebar-section-label">Staff</div>
+        <a class="nav-link" href="{% url 'dashboard:teacher_home' %}"><i class="bi bi-person-workspace" aria-hidden="true"></i> Mentor desk</a>
+        <a class="nav-link" href="{% url 'bookings:manage' %}"><i class="bi bi-ui-checks" aria-hidden="true"></i> Booking queue</a>
+        <a class="nav-link" href="{% url 'forum:moderation' %}"><i class="bi bi-shield-check" aria-hidden="true"></i> Moderation</a>
+      {% endif %}
+      {% if user.is_staff or user.role == 'admin' %}
+        <a class="nav-link" href="{% url 'dashboard:admin_home' %}"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Admin analytics</a>
+      {% endif %}
+    {% endif %}
+    <div class="mg-sidebar-section-label">Explore</div>
+    <a class="nav-link" href="{% url 'dashboard:about' %}"><i class="bi bi-info-circle" aria-hidden="true"></i> About</a>
+  </nav>
+  <div class="mg-sidebar-footer">
+    <button type="button" class="btn btn-sm w-100" id="themeToggle" aria-pressed="false" aria-label="Toggle dark mode">
+      <i class="bi bi-moon-stars me-1" aria-hidden="true"></i> Theme
+    </button>
+    {% if WHATSAPP_SUPPORT_NUMBER %}
+    <a class="btn btn-sm btn-success w-100 mt-2 rounded-pill" target="_blank" rel="noopener noreferrer" href="https://wa.me/{{ WHATSAPP_SUPPORT_NUMBER }}"><i class="bi bi-whatsapp me-1"></i> WhatsApp</a>
+    {% endif %}
+  </div>
+</aside>

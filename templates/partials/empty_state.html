@@ -1,0 +1,9 @@
+{# Usage: {% include "partials/empty_state.html" with icon="bi-calendar-x" title="No slots" message="Check back soon." action_url=action_url action_label="Refresh" %} #}
+<div class="mg-empty my-4">
+  <i class="bi {{ icon|default:'bi-inbox' }} d-block" aria-hidden="true"></i>
+  <h3 class="h5 fw-semibold mb-2">{{ title|default:"Nothing here yet" }}</h3>
+  <p class="text-muted small mb-3 mx-auto" style="max-width: 22rem;">{{ message|default:"Content will appear here once it is available." }}</p>
+  {% if action_url %}
+    <a class="btn btn-primary rounded-pill px-4" href="{{ action_url }}">{{ action_label|default:"Get started" }}</a>
+  {% endif %}
+</div>

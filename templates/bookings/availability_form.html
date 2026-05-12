@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Add availability — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item"><a href="{% url 'bookings:calendar' %}">Bookings</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Availability</li>
+  </ol>
+</nav>
+<div class="row g-4 justify-content-center">
+  <div class="col-lg-7">
+    <div class="card mg-card border-0 p-4 p-lg-5">
+      <h1 class="h4 fw-bold mb-2">Publish availability</h1>
+      <p class="text-muted small mb-4">Students only see slots that do not already have an active booking.</p>
+      <form method="post" class="mg-form">{% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Save slot</button>
+        <a class="btn btn-link" href="{% url 'bookings:calendar' %}">Back</a>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card mg-card border-0 overflow-hidden h-100">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80" class="w-100 object-fit-cover" style="min-height: 240px;" alt="">
+      <div class="p-4">
+        <h2 class="h6 fw-bold">Tip</h2>
+        <p class="small text-muted mb-0">Keep titles short (e.g. “Calculus drop-in”) so the calendar stays scannable on mobile.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

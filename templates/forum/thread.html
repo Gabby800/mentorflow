@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ thread.title }} — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item"><a href="{% url 'forum:list' %}">Forum</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ thread.title|truncatewords:6 }}</li>
+  </ol>
+</nav>
+<div class="card mg-card border-0 overflow-hidden mb-4">
+  <div class="row g-0">
+    <div class="col-md-4 d-none d-md-block">
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80" alt="" class="w-100 h-100 object-fit-cover" style="min-height: 200px;">
+    </div>
+    <div class="col-md-8 p-4 p-lg-5">
+      <div class="d-flex align-items-start gap-3 mb-3">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&q=80" alt="" class="rounded-circle border shadow-sm" width="48" height="48" style="object-fit:cover;">
+        <div>
+          <h1 class="h4 fw-bold mb-1">{{ thread.title }}</h1>
+          <p class="small text-muted mb-0">Original post by <strong>{{ thread.author.display_name }}</strong></p>
+        </div>
+      </div>
+      <div class="text-muted lh-lg">{{ thread.body|linebreaks }}</div>
+      {% if thread.is_locked %}
+        <span class="badge bg-secondary-subtle text-secondary mt-3"><i class="bi bi-lock me-1"></i>Locked</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<h2 class="h5 fw-bold mb-3"><i class="bi bi-chat-dots me-2 text-primary"></i>Discussion</h2>
+<div class="vstack gap-3 mb-4">
+  {% for c in thread.comments.all %}
+    {% if not c.parent_id %}
+      <div class="mg-comment-card {% if c.is_removed %}opacity-50{% endif %}">
+        {% if c.is_removed %}
+          <p class="small fst-italic text-muted mb-0">This comment was removed by moderators.</p>
+        {% else %}
+          <div class="d-flex gap-3">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&q=80" alt="" class="rounded-circle flex-shrink-0" width="40" height="40" style="object-fit:cover;">
+            <div class="flex-grow-1 min-w-0">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <strong class="small">{{ c.author.display_name }}</strong>
+                <span class="small text-muted">{{ c.created_at|timesince }} ago</span>
+              </div>
+              <p class="mb-2">{{ c.body|linebreaksbr }}</p>
+              {% if user.is_authenticated %}
+                <div class="d-flex flex-wrap gap-2">
+                  <form class="d-inline" method="post" action="{% url 'forum:like' c.pk %}">{% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-light border rounded-pill"><i class="bi bi-hand-thumbs-up me-1"></i>{{ c.likes.count }}</button>
+                  </form>
+                  <form class="d-inline" method="post" action="{% url 'forum:report' c.pk %}">{% csrf_token %}
+                    <input type="hidden" name="reason" value="Spam or inappropriate">
+                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">Report</button>
+                  </form>
+                </div>
+              {% endif %}
+              {% for r in c.replies.all %}
+                <div class="mg-comment-nested mt-3 small {% if r.is_removed %}text-muted fst-italic{% endif %}">
+                  {% if r.is_removed %}
+                    [removed]
+                  {% else %}
+                    <strong>{{ r.author.display_name }}</strong>
+                    <span class="text-muted">· {{ r.created_at|timesince }} ago</span>
+                    <div class="mt-1">{{ r.body|linebreaksbr }}</div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+              {% if user.is_authenticated and not thread.is_locked %}
+                <form method="post" action="{% url 'forum:comment' thread.pk %}" class="mt-3 border-top pt-3">
+                  {% csrf_token %}
+                  <input type="hidden" name="parent_id" value="{{ c.pk }}">
+                  <label class="visually-hidden" for="reply-{{ c.pk }}">Reply to {{ c.author.display_name }}</label>
+                  <textarea id="reply-{{ c.pk }}" name="body" class="form-control rounded-3 mb-2" rows="2" placeholder="Write a reply…" required></textarea>
+                  <button type="submit" class="btn btn-sm btn-primary rounded-pill">Reply</button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  {% empty %}
+    {% include "partials/empty_state.html" with icon="bi-chat" title="No comments yet" message="Be the first to respond to this thread." %}
+  {% endfor %}
+</div>
+
+{% if user.is_authenticated and not thread.is_locked %}
+<div class="card mg-card border-0 p-4">
+  <h3 class="h6 fw-bold mb-3">Add a comment</h3>
+  <form method="post" action="{% url 'forum:comment' thread.pk %}">{% csrf_token %}
+    <label class="form-label small text-muted" for="{{ comment_form.body.id_for_label }}">Your message</label>
+    {{ comment_form.body }}
+    {% if comment_form.body.errors %}<div class="text-danger small">{{ comment_form.body.errors }}</div>{% endif %}
+    <button type="submit" class="btn btn-primary rounded-pill mt-2 px-4">Post comment</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

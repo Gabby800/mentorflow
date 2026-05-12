@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ entry.subject }}{% if entry.topic %} · {{ entry.topic }}{% endif %}</h1>
+<p class="fw-semibold">{{ entry.question }}</p>
+<div class="border rounded p-3 bg-body-secondary">{{ entry.answer|linebreaks }}</div>
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'knowledge:bookmark' entry.pk %}">{% csrf_token %}<button class="btn btn-outline-primary btn-sm mt-2">Toggle bookmark</button></form>
+{% endif %}
+{% endblock %}

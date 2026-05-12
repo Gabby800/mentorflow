@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Bookings — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item"><a href="{% url 'dashboard:student_home' %}">Hub</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Bookings</li>
+  </ol>
+</nav>
+<div class="row g-4 align-items-end mb-4">
+  <div class="col-lg-8">
+    <h1 class="h3 fw-bold mg-page-title mb-2">Consultation calendar</h1>
+    <p class="text-muted mb-0">Request a slot, track approvals, and join your Jitsi room when it is time.</p>
+  </div>
+  <div class="col-lg-4 text-lg-end">
+    {% if is_staff_view %}
+      <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+        <a class="btn btn-primary rounded-pill" href="{% url 'bookings:availability_create' %}"><i class="bi bi-plus-lg me-1"></i>Add availability</a>
+        <a class="btn btn-outline-secondary rounded-pill" href="{% url 'bookings:manage' %}">Manage requests</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-lg-8">
+    <div class="card mg-card border-0 h-100 overflow-hidden">
+      <div class="row g-0">
+        <div class="col-md-5 d-none d-md-block">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80" alt="" class="w-100 h-100" style="min-height: 220px; object-fit: cover;">
+        </div>
+        <div class="col-md-7 p-4 p-lg-5 d-flex flex-column justify-content-center">
+          <h2 class="h5 fw-bold mb-2">How booking works</h2>
+          <ol class="small text-muted ps-3 mb-0">
+            <li class="mb-2">Pick an open slot that fits your schedule.</li>
+            <li class="mb-2">Submit a short note so your mentor can prepare.</li>
+            <li>After approval, your private meeting link unlocks automatically.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card mg-card border-0 p-4 h-100 text-center">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80" alt="" class="rounded-circle mb-3 border shadow-sm" width="72" height="72" style="object-fit:cover;">
+      <h3 class="h6 fw-bold">Need to reschedule?</h3>
+      <p class="small text-muted mb-3">Cancel from your list below, then grab a new slot.</p>
+      <a class="btn btn-outline-primary btn-sm rounded-pill" href="{% url 'bookings:reschedule_help' %}">Reschedule guide</a>
+    </div>
+  </div>
+</div>
+
+<h2 class="h5 fw-bold mb-3">Open slots</h2>
+{% if open_slots %}
+  <div class="row g-3 mb-5">
+    {% for s in open_slots %}
+      <div class="col-md-6 col-xl-4">
+        <div class="mg-slot-card h-100 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <span class="badge rounded-pill bg-primary-subtle text-primary fw-semibold">{% firstof s.title "Session" %}</span>
+            <i class="bi bi-clock text-muted" aria-hidden="true"></i>
+          </div>
+          <div class="mg-slot-time mb-1">{{ s.start }}</div>
+          <div class="small text-muted mb-3">Until {{ s.end }} · {{ s.mentor.display_name }}</div>
+          {% if user.is_authenticated %}
+            <a class="btn btn-primary rounded-pill mt-auto" href="{% url 'bookings:book' s.id %}">Request slot</a>
+          {% else %}
+            <a class="btn btn-outline-secondary rounded-pill mt-auto" href="{% url 'accounts:login' %}">Login to book</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  {% if is_staff_view %}
+    {% url 'bookings:availability_create' as av_url %}
+    {% include "partials/empty_state.html" with icon="bi-calendar-week" title="No open slots" message="Publish your first availability window so students can start booking." action_url=av_url action_label="Add availability" %}
+  {% else %}
+    {% include "partials/empty_state.html" with icon="bi-calendar-week" title="No open slots" message="Mentors have not published availability yet. Check back soon or ask your program lead to add times." %}
+  {% endif %}
+{% endif %}
+
+<h2 class="h5 fw-bold mb-3">Your bookings</h2>
+{% if my_bookings %}
+  <div class="mg-table-wrap mb-4">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in my_bookings %}
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ b.slot.start }}</div>
+              <div class="small text-muted">{{ b.slot.mentor.display_name }}</div>
+            </td>
+            <td><span class="badge rounded-pill mg-badge-soft bg-secondary-subtle text-secondary">{{ b.get_status_display }}</span></td>
+            <td class="text-end text-nowrap">
+              {% if b.status == 'approved' %}
+                <a class="btn btn-sm btn-primary rounded-pill" href="{% url 'bookings:meeting' b.pk %}">Join</a>
+              {% endif %}
+              {% if b.status == 'pending' or b.status == 'approved' %}
+                <a class="btn btn-sm btn-outline-danger rounded-pill" href="{% url 'bookings:cancel' b.pk %}">Cancel</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  {% include "partials/empty_state.html" with icon="bi-journal-bookmark" title="No bookings yet" message="When you request a session, it will appear here with its status." %}
+{% endif %}
+
+{% if is_staff_view %}
+  <h2 class="h5 fw-bold mb-3 mt-5">All upcoming slots <span class="badge bg-secondary-subtle text-secondary ms-2">Staff</span></h2>
+  <div class="mg-table-wrap">
+    <table class="table table-sm mb-0">
+      <thead><tr><th>Start</th><th>Mentor</th></tr></thead>
+      <tbody>
+        {% for s in all_upcoming_slots %}
+          <tr><td>{{ s.start }}</td><td>{{ s.mentor.display_name }}</td></tr>
+        {% empty %}
+          <tr><td colspan="2" class="text-muted small py-4 text-center">No upcoming slots.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

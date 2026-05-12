@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Quizzes</h1>
+<ul class="list-group">
+  {% for q in quizzes %}
+    <li class="list-group-item d-flex justify-content-between"><span>{{ q.title }}</span><a class="btn btn-sm btn-primary" href="{% url 'learning:quiz_take' q.pk %}">Take</a></li>
+  {% empty %}<li class="list-group-item">No quizzes yet (add via admin).</li>{% endfor %}
+</ul>
+<a class="btn btn-outline-secondary mt-3" href="{% url 'learning:leaderboard' %}">Leaderboard</a>
+{% endblock %}

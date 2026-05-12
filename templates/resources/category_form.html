@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mg-card border-0 p-4 p-lg-5" style="max-width: 560px; margin: 0 auto;">
+  <h1 class="h4 fw-bold mb-4">New category</h1>
+  <form method="post" class="mg-form">{% csrf_token %}
+    {% for field in form %}
+      <div class="form-floating mb-3">
+        {{ field }}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors }}</div>{% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary rounded-pill px-4">Save</button>
+    <a class="btn btn-link" href="{% url 'resources:list' %}">Back</a>
+  </form>
+</div>
+{% endblock %}

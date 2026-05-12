@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}AI feedback — MentorGlow{% endblock %}
+{% block content %}
+<h1>Quick AI feedback</h1>
+<p class="small text-muted">Heuristic demo — extend with model grading as needed.</p>
+<form method="post" action="{% url 'dashboard:ai_feedback' %}" class="mb-3">{% csrf_token %}
+  <textarea name="text" class="form-control" rows="6" required>{{ original }}</textarea>
+  <button class="btn btn-primary mt-2" type="submit">Analyze</button>
+</form>
+{% if tips %}<ul>{% for t in tips %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

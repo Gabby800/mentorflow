@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Library — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item active" aria-current="page">Resource library</li>
+  </ol>
+</nav>
+<div class="rounded-4 overflow-hidden mb-4 position-relative" style="min-height: 200px;">
+  <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1600&q=80" alt="" class="w-100 object-fit-cover position-absolute top-0 start-0 w-100 h-100" style="object-fit: cover;">
+  <div class="position-relative p-4 p-lg-5 text-white" style="background: linear-gradient(90deg, rgba(15,23,42,0.92) 0%, rgba(29,78,216,0.55) 100%); min-height: 200px;">
+    <h1 class="h3 fw-bold mb-2">Resource library</h1>
+    <p class="mb-0 col-lg-8 small text-white-50">Textbooks, past papers, lecture notes, and videos — curated by your mentors.</p>
+  </div>
+</div>
+<form class="card mg-card border-0 p-3 p-md-4 mb-4" method="get">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-5">
+      <label class="form-label small fw-semibold text-muted mb-1" for="libSearch">Search</label>
+      <input id="libSearch" class="form-control rounded-3" name="q" value="{{ request.GET.q }}" placeholder="Title or description…">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label small fw-semibold text-muted mb-1" for="libKind">Type</label>
+      <select id="libKind" class="form-select rounded-3" name="kind">
+        <option value="">All types</option>
+        {% for value,label in resource_kinds %}
+          <option value="{{ value }}" {% if request.GET.kind == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <button type="submit" class="btn btn-primary rounded-pill flex-grow-1"><i class="bi bi-funnel me-1"></i>Apply</button>
+      <a class="btn btn-outline-secondary rounded-pill" href="{% url 'resources:list' %}" title="Reset"><i class="bi bi-arrow-counterclockwise"></i></a>
+    </div>
+  </div>
+</form>
+{% if user.is_staff or user.role == 'teacher' or user.role == 'admin' %}
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn btn-primary rounded-pill" href="{% url 'resources:upload' %}"><i class="bi bi-cloud-upload me-1"></i>Upload</a>
+    <a class="btn btn-outline-secondary rounded-pill" href="{% url 'resources:category_create' %}">New category</a>
+  </div>
+{% endif %}
+<div class="row g-4">
+  {% for r in resources %}
+    <div class="col-sm-6 col-xl-4">
+      <article class="card mg-card border-0 h-100 overflow-hidden">
+        {% if r.kind == 'textbook' %}
+          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&q=80" class="mg-card-img-top w-100" alt="">
+        {% elif r.kind == 'past_paper' %}
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80" class="mg-card-img-top w-100" alt="">
+        {% elif r.kind == 'notes' %}
+          <img src="https://images.unsplash.com/photo-1517842645767-c009b507317b?w=600&q=80" class="mg-card-img-top w-100" alt="">
+        {% elif r.kind == 'video' %}
+          <img src="https://images.unsplash.com/photo-1536240478702-b0358588d77d?w=600&q=80" class="mg-card-img-top w-100" alt="">
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80" class="mg-card-img-top w-100" alt="">
+        {% endif %}
+        <div class="card-body d-flex flex-column">
+          <span class="badge rounded-pill bg-primary-subtle text-primary align-self-start mb-2">{{ r.get_kind_display }}</span>
+          <h2 class="h5 card-title fw-bold">{{ r.title }}</h2>
+          <p class="card-text small text-muted flex-grow-1">{{ r.description|truncatewords:22 }}</p>
+          <div class="d-flex gap-2 mt-auto pt-2">
+            <a class="btn btn-sm btn-outline-primary rounded-pill" href="{% url 'resources:detail' r.pk %}">Details</a>
+            {% if r.file %}<a class="btn btn-sm btn-primary rounded-pill" href="{% url 'resources:download' r.pk %}"><i class="bi bi-download me-1"></i>Download</a>{% endif %}
+          </div>
+        </div>
+      </article>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      {% url 'resources:upload' as up_url %}
+      {% if user.is_staff or user.role == 'teacher' or user.role == 'admin' %}
+        {% include "partials/empty_state.html" with icon="bi-collection" title="Library is empty" message="Upload your first textbook, past paper set, or lecture pack to populate this page." action_url=up_url action_label="Upload resource" %}
+      {% else %}
+        {% include "partials/empty_state.html" with icon="bi-collection" title="Nothing published yet" message="Your mentors have not uploaded materials. Check back soon." %}
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% include "pagination.html" %}
+{% endblock %}

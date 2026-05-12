@@ -1,0 +1,21 @@
+{% if messages %}
+  <div class="mb-4" role="region" aria-label="Notifications">
+    {% for message in messages %}
+      {% with t=message.tags %}
+      <div class="alert border-0 shadow-sm rounded-3 alert-dismissible fade show d-flex align-items-start gap-2 mb-2
+        {% if 'success' in t %}alert-success
+        {% elif 'error' in t or 'danger' in t %}alert-danger
+        {% elif 'warning' in t %}alert-warning
+        {% elif 'info' in t %}alert-info
+        {% else %}alert-primary{% endif %}" role="alert">
+        {% if 'success' in t %}<i class="bi bi-check-circle flex-shrink-0 mt-1" aria-hidden="true"></i>
+        {% elif 'error' in t or 'danger' in t %}<i class="bi bi-exclamation-octagon flex-shrink-0 mt-1" aria-hidden="true"></i>
+        {% elif 'warning' in t %}<i class="bi bi-exclamation-triangle flex-shrink-0 mt-1" aria-hidden="true"></i>
+        {% else %}<i class="bi bi-info-circle flex-shrink-0 mt-1" aria-hidden="true"></i>{% endif %}
+        <span class="flex-grow-1">{{ message }}</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss"></button>
+      </div>
+      {% endwith %}
+    {% endfor %}
+  </div>
+{% endif %}

@@ -1,0 +1,20 @@
+<div class="offcanvas offcanvas-start mg-offcanvas text-bg-dark" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+  <div class="offcanvas-header border-bottom border-secondary">
+    <h5 class="offcanvas-title" id="mobileNavLabel">Menu</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column gap-1">
+    <a class="nav-link text-white-50 py-2 rounded" href="{% url 'dashboard:home' %}"><i class="bi bi-house-door me-2"></i>Home</a>
+    {% if user.is_authenticated %}
+      <a class="nav-link text-white-50 py-2 rounded" href="{% url 'dashboard:student_home' %}"><i class="bi bi-speedometer2 me-2"></i>Student hub</a>
+      <a class="nav-link text-white-50 py-2 rounded" href="{% url 'bookings:calendar' %}"><i class="bi bi-calendar-event me-2"></i>Bookings</a>
+      <a class="nav-link text-white-50 py-2 rounded" href="{% url 'resources:list' %}"><i class="bi bi-collection me-2"></i>Library</a>
+      <a class="nav-link text-white-50 py-2 rounded" href="{% url 'forum:list' %}"><i class="bi bi-chat-dots me-2"></i>Forum</a>
+      <a class="nav-link text-white-50 py-2 rounded" href="{% url 'assignments:list' %}"><i class="bi bi-journal-text me-2"></i>Assignments</a>
+      <a class="nav-link text-white-50 py-2 rounded" href="{% url 'support:list' %}"><i class="bi bi-headset me-2"></i>Support</a>
+    {% else %}
+      <a class="nav-link text-white py-2 rounded" href="{% url 'accounts:login' %}">Login</a>
+      <a class="nav-link text-white py-2 rounded" href="{% url 'accounts:register' %}">Register</a>
+    {% endif %}
+  </div>
+</div>

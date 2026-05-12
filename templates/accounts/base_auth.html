@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block body_class %}mg-auth-splash{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block topbar %}
+<header class="d-lg-none sticky-top mg-topbar px-3 py-2 d-flex align-items-center justify-content-between">
+  <a class="fw-bold text-decoration-none text-primary d-flex align-items-center gap-2" href="{% url 'dashboard:home' %}">
+    <span class="rounded-circle d-inline-block" style="width:0.5rem;height:0.5rem;background:linear-gradient(135deg,#38bdf8,#22d3ee);"></span>
+    MentorGlow
+  </a>
+  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" id="themeToggleAuthMobile" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+</header>
+<header class="d-none d-lg-flex position-absolute w-100 top-0 start-0 px-3 py-2 align-items-center justify-content-between" style="z-index: 10; background: transparent; border: none;">
+  <a class="fw-bold text-decoration-none text-white d-flex align-items-center gap-2" href="{% url 'dashboard:home' %}">
+    <span class="rounded-circle d-inline-block" style="width:0.5rem;height:0.5rem;background:linear-gradient(135deg,#38bdf8,#22d3ee);"></span>
+    MentorGlow
+  </a>
+  <button type="button" class="btn btn-sm rounded-pill text-white border border-white border-opacity-25 bg-white bg-opacity-10" id="themeToggleAuth" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+</header>
+{% endblock %}
+{% block main_inner %}
+<div class="container-fluid px-0 flex-grow-1 d-flex flex-column">
+  <div class="row g-0 flex-grow-1 align-items-stretch min-vh-100">
+    <div class="col-lg-5 d-none d-lg-flex flex-column mg-auth-visual position-relative"
+     style="
+       min-height: 100vh;
+       background-image:
+       linear-gradient(rgba(15,23,42,0.75), rgba(15,23,42,0.75)),
+       url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop');
+       background-size: cover;
+       background-position: center;
+       background-repeat: no-repeat;
+     ">
+      <div class="mg-auth-visual-inner flex-grow-1 d-flex flex-column justify-content-between">
+        <div class="pt-5">
+          <span class="badge bg-white bg-opacity-25 text-white rounded-pill px-3 py-2 small">Education platform</span>
+        </div>
+        <div class="pb-5">
+          <h2 class="fw-bold display-6 mb-3">Teach, mentor, and grow together.</h2>
+          <p class="lead text-white-50 mb-0">Sessions, resources, and community — built for modern learners.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7 mg-auth-panel d-flex flex-column justify-content-center py-5 pt-lg-5 mt-lg-0">
+      <div class="mg-auth-card w-100 px-3 px-sm-4">
+        {% block messages %}
+          {% include "partials/messages.html" %}
+        {% endblock %}
+        {% block auth_inner %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

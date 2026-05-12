@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Admin analytics — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item"><a href="{% url 'dashboard:teacher_home' %}">Mentor desk</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Analytics</li>
+  </ol>
+</nav>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mg-page-title mb-1">Platform pulse</h1>
+    <p class="text-muted mb-0">Engagement snapshot · MentorGlow remains free for every learner.</p>
+  </div>
+  <a class="btn btn-outline-secondary rounded-pill" href="{% url 'admin:index' %}"><i class="bi bi-gear me-1"></i>Django admin</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3">
+    <div class="mg-stat-card h-100">
+      <div class="text-muted small text-uppercase fw-semibold letter-spacing-1">Students</div>
+      <div class="mg-stat-value">{{ stats.students }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="mg-stat-card h-100">
+      <div class="text-muted small text-uppercase fw-semibold letter-spacing-1">Bookings</div>
+      <div class="mg-stat-value">{{ stats.bookings }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="mg-stat-card h-100">
+      <div class="text-muted small text-uppercase fw-semibold letter-spacing-1">Resources</div>
+      <div class="mg-stat-value">{{ stats.resources }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-xl-3">
+    <div class="mg-stat-card h-100">
+      <div class="text-muted small text-uppercase fw-semibold letter-spacing-1">Forum posts</div>
+      <div class="mg-stat-value">{{ stats.forum_posts }}</div>
+    </div>
+  </div>
+</div>
+<div class="alert alert-info border-0 rounded-4 shadow-sm d-flex gap-2 align-items-start mb-4">
+  <i class="bi bi-piggy-bank fs-4" aria-hidden="true"></i>
+  <div><strong>No revenue mode.</strong> Payment rails are intentionally off — analytics focus on learning impact, not billing.</div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card mg-card border-0">
+      <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+        <h2 class="h5 fw-bold mb-0">Top downloads</h2>
+        <p class="small text-muted mb-0">Most saved materials this period</p>
+      </div>
+      <div class="card-body px-4 pb-4">
+        <div class="mg-table-wrap">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Resource</th><th class="text-end">Downloads</th></tr></thead>
+            <tbody>
+              {% for r in top_resources %}
+                <tr>
+                  <td><a class="text-decoration-none fw-semibold" href="{% url 'resources:detail' r.pk %}">{{ r.title }}</a></td>
+                  <td class="text-end"><span class="badge rounded-pill mg-badge-soft bg-primary-subtle text-primary">{{ r.download_count }}</span></td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="2" class="text-muted small py-4 text-center">No download data yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card mg-card border-0">
+      <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
+        <h2 class="h5 fw-bold mb-0">Active users</h2>
+        <p class="small text-muted mb-0">Recent sign-ins</p>
+      </div>
+      <div class="card-body px-4 pb-4">
+        <ul class="list-group list-group-flush rounded-3 border">
+          {% for u in recent_users %}
+            <li class="list-group-item d-flex align-items-center gap-3 py-3">
+              <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=80&h=80&fit=crop&q=80" alt="" class="rounded-circle" width="40" height="40" style="object-fit:cover;">
+              <div class="flex-grow-1 min-w-0">
+                <div class="fw-semibold text-truncate">{{ u.display_name }}</div>
+                <div class="small text-muted text-truncate">{{ u.last_login|default:"—" }}</div>
+              </div>
+            </li>
+          {% empty %}
+            <li class="list-group-item text-muted small py-4 text-center">No logins yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

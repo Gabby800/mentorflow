@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Profile — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item"><a href="{% url 'dashboard:student_home' %}">Hub</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Profile</li>
+  </ol>
+</nav>
+<div class="card mg-card border-0 overflow-hidden mb-4">
+  <div class="position-relative" style="height: 140px; background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&q=80') center/cover;">
+    <div class="position-absolute bottom-0 start-0 end-0 h-100" style="background: linear-gradient(to top, rgba(15,23,42,0.75), transparent);"></div>
+  </div>
+  <div class="card-body px-4 pb-4 pt-0 position-relative">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-end gap-3" style="margin-top: -3.5rem;">
+      <div class="flex-shrink-0">
+        {% if user.avatar %}
+          <img src="{{ user.avatar.url }}" alt="" class="rounded-4 border border-3 border-white shadow" width="112" height="112" style="object-fit:cover;">
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&q=80" alt="" class="rounded-4 border border-3 border-white shadow" width="112" height="112" style="object-fit:cover;">
+        {% endif %}
+      </div>
+      <div class="flex-grow-1 pb-sm-2">
+        <h1 class="h4 fw-bold mb-0">{{ user.display_name }}</h1>
+        <p class="text-muted small mb-0">{{ user.email }}{% if user.school %} · {{ user.school }}{% endif %}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card mg-card border-0 p-4 p-lg-5">
+      <h2 class="h5 fw-bold mb-4">Edit profile</h2>
+      <form method="post" enctype="multipart/form-data" class="mg-form">{% csrf_token %}
+        {% for field in form %}
+          {% if field.name == 'avatar' %}
+            <div class="mb-4">
+              <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+            </div>
+          {% else %}
+            <div class="form-floating mb-3">
+              {{ field }}
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors }}</div>{% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Save changes</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card mg-card border-0 p-4">
+      <h3 class="h6 fw-bold mb-3">Account</h3>
+      <ul class="list-unstyled small text-muted mb-0">
+        <li class="mb-2"><i class="bi bi-shield-check text-primary me-2"></i>Password hashing &amp; secure sessions</li>
+        <li class="mb-2"><i class="bi bi-envelope text-primary me-2"></i>Email verification from registration</li>
+        <li><i class="bi bi-person-badge text-primary me-2"></i>Role: {{ user.get_role_display }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

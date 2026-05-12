@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Upload resource — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item"><a href="{% url 'resources:list' %}">Library</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Upload</li>
+  </ol>
+</nav>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card mg-card border-0 p-4 p-lg-5">
+      <h1 class="h4 fw-bold mb-2">Publish a resource</h1>
+      <p class="text-muted small mb-4">Files are validated by type. Large uploads may take a moment on slower connections.</p>
+      <form method="post" enctype="multipart/form-data" class="mg-form">{% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Publish</button>
+        <a class="btn btn-link" href="{% url 'resources:list' %}">Cancel</a>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card mg-card border-0 overflow-hidden mb-3">
+      <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80" class="w-100 object-fit-cover" style="max-height: 200px;" alt="">
+      <div class="p-4">
+        <h2 class="h6 fw-bold mb-2">Quality checklist</h2>
+        <ul class="small text-muted ps-3 mb-0">
+          <li>Use descriptive titles (course + topic).</li>
+          <li>Prefer PDF for universal preview.</li>
+          <li>Add a short description for search.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

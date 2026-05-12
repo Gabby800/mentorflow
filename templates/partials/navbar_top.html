@@ -1,0 +1,39 @@
+{% load static %}
+<header class="mg-topbar px-3 py-2 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+  <div class="d-flex align-items-center gap-2">
+    <button class="btn btn-outline-secondary d-md-none rounded-pill" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open menu">
+      <i class="bi bi-list fs-5"></i>
+    </button>
+    <a class="fw-bold text-decoration-none d-md-none text-primary" href="{% url 'dashboard:home' %}">MentorGlow</a>
+  </div>
+  <form class="mg-search-wrap flex-grow-1 mx-md-2 my-1 my-md-0" role="search" action="{% url 'resources:list' %}" method="get">
+    <i class="bi bi-search mg-search-icon" aria-hidden="true"></i>
+    <label for="globalSearch" class="visually-hidden">Search library</label>
+    <input id="globalSearch" class="form-control form-control-sm" type="search" name="q" placeholder="Search textbooks, notes, past papers…" value="{{ request.GET.q }}">
+  </form>
+  <div class="d-flex align-items-center gap-2">
+    {% if user.is_authenticated %}
+      <a class="btn btn-sm btn-light border rounded-pill position-relative px-3" href="{% url 'notifications:list' %}">
+        <i class="bi bi-bell" aria-hidden="true"></i>
+        <span class="d-none d-sm-inline ms-1">Alerts</span>
+        {% if unread_notifications %}
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ unread_notifications }}</span>
+        {% endif %}
+      </a>
+      <a class="btn btn-sm btn-primary rounded-pill px-3" href="{% url 'accounts:profile' %}">
+        {% if user.avatar %}
+          <img src="{{ user.avatar.url }}" alt="" class="rounded-circle me-1" width="22" height="22" style="object-fit:cover;">
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&q=80" alt="" class="rounded-circle me-1" width="22" height="22" style="object-fit:cover;">
+        {% endif %}
+        <span class="d-none d-md-inline">Profile</span>
+      </a>
+      <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">{% csrf_token %}
+        <button class="btn btn-sm btn-outline-secondary rounded-pill" type="submit">Logout</button>
+      </form>
+    {% else %}
+      <a class="btn btn-sm btn-outline-primary rounded-pill px-3" href="{% url 'accounts:login' %}">Login</a>
+      <a class="btn btn-sm btn-primary rounded-pill px-3" href="{% url 'accounts:register' %}">Register</a>
+    {% endif %}
+  </div>
+</header>

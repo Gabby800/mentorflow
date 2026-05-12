@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Student hub — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item active" aria-current="page">Student hub</li>
+  </ol>
+</nav>
+<div class="row g-4 align-items-stretch mb-4">
+  <div class="col-lg-8">
+    <div class="card mg-card border-0 p-4 p-lg-5 h-100">
+      <div class="d-flex align-items-start justify-content-between gap-3 flex-wrap mb-4">
+        <div>
+          <h1 class="h3 fw-bold mb-1">Hello, {{ user.display_name }}</h1>
+          <p class="text-muted mb-0">Here is what is next on your learning journey.</p>
+        </div>
+        <a class="btn btn-primary rounded-pill px-4" href="{% url 'bookings:calendar' %}"><i class="bi bi-plus-lg me-1"></i>Book session</a>
+      </div>
+      <h2 class="h6 text-uppercase text-muted fw-semibold letter-spacing-1 mb-3">Upcoming sessions</h2>
+      {% if upcoming_bookings %}
+        <div class="vstack gap-3">
+          {% for b in upcoming_bookings %}
+            <div class="mg-slot-card d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=120&h=120&fit=crop&q=80" alt="" class="rounded-3 flex-shrink-0 d-none d-sm-block" width="56" height="56" style="object-fit:cover;">
+                <div>
+                  <div class="mg-slot-time">{{ b.slot.start }}</div>
+                  <div class="small text-muted">Mentor · {{ b.slot.mentor.display_name }}</div>
+                </div>
+              </div>
+              <a class="btn btn-primary rounded-pill px-3 flex-shrink-0" href="{% url 'bookings:meeting' b.pk %}"><i class="bi bi-camera-video me-1"></i>Join</a>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        {% url 'bookings:calendar' as cal_url %}
+        {% include "partials/empty_state.html" with icon="bi-calendar-x" title="No approved sessions yet" message="Browse open slots and submit a booking request. Mentors approve sessions when they are ready." action_url=cal_url action_label="Open calendar" %}
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card mg-card border-0 p-4 mb-3 text-center">
+      <img src="{% if user.avatar %}{{ user.avatar.url }}{% else %}https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&q=80{% endif %}" alt="" class="rounded-circle border border-2 border-white shadow mb-3" width="88" height="88" style="object-fit:cover;">
+      <h3 class="h6 fw-bold mb-1">Your profile</h3>
+      <p class="small text-muted mb-3">{{ user.email }}</p>
+      <a class="btn btn-outline-primary btn-sm rounded-pill w-100" href="{% url 'accounts:profile' %}">Edit profile</a>
+    </div>
+    <div class="card mg-card border-0 p-4">
+      <h3 class="h6 fw-bold mb-3">Shortcuts</h3>
+      <div class="d-grid gap-2">
+        <a class="btn btn-light border rounded-3 text-start py-2" href="{% url 'assignments:list' %}"><i class="bi bi-journal-text text-primary me-2"></i>Assignment help</a>
+        <a class="btn btn-light border rounded-3 text-start py-2" href="{% url 'learning:planner' %}"><i class="bi bi-calendar3 text-primary me-2"></i>Study planner</a>
+        <a class="btn btn-light border rounded-3 text-start py-2" href="{% url 'learning:notes' %}"><i class="bi bi-stickies text-primary me-2"></i>Notes</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

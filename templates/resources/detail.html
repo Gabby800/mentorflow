@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ resource.title }} — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item"><a href="{% url 'resources:list' %}">Library</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ resource.title|truncatewords:5 }}</li>
+  </ol>
+</nav>
+<div class="rounded-4 overflow-hidden mb-4 position-relative" style="min-height: 220px;">
+  {% if resource.kind == 'video' %}
+    <img src="https://images.unsplash.com/photo-1536240478702-b0358588d77d?w=1400&q=80" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
+  {% else %}
+    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1400&q=80" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
+  {% endif %}
+  <div class="position-relative p-4 p-lg-5 text-white d-flex flex-column justify-content-end h-100" style="min-height: 220px; background: linear-gradient(0deg, rgba(15,23,42,0.95) 0%, transparent 65%);">
+    <span class="badge bg-white bg-opacity-25 text-white rounded-pill align-self-start mb-2">{{ resource.get_kind_display }}</span>
+    <h1 class="h3 fw-bold mb-1">{{ resource.title }}</h1>
+    <p class="small text-white-50 mb-0"><i class="bi bi-download me-1"></i>{{ resource.download_count }} downloads</p>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card mg-card border-0 p-4 p-lg-5 mb-4">
+      <h2 class="h6 text-uppercase text-muted fw-semibold mb-3">About this resource</h2>
+      <div class="text-muted lh-lg">{{ resource.description|linebreaks }}</div>
+      {% if resource.external_url %}
+        <a class="btn btn-outline-primary rounded-pill mt-3" href="{{ resource.external_url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right me-1"></i>Open external link</a>
+      {% endif %}
+    </div>
+    {% if resource.file %}
+      {% with fn=resource.file.name|lower %}
+        {% if fn|slice:"-4:" == ".pdf" %}
+          <div class="card mg-card border-0 overflow-hidden">
+            <div class="card-header bg-body-secondary border-0 small fw-semibold"><i class="bi bi-file-earmark-pdf me-1 text-danger"></i>Preview</div>
+            <div class="ratio ratio-4x3">
+              <iframe src="{{ resource.file.url }}" title="PDF preview" class="border-0"></iframe>
+            </div>
+          </div>
+        {% endif %}
+      {% endwith %}
+    {% endif %}
+  </div>
+  <div class="col-lg-4">
+    <div class="card mg-card border-0 p-4 sticky-lg-top" style="top: 5rem;">
+      <div class="text-center mb-3">
+        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=200&h=200&fit=crop&q=80" alt="" class="rounded-circle border shadow-sm" width="72" height="72" style="object-fit:cover;">
+        <div class="small text-muted mt-2">Uploaded by</div>
+        <div class="fw-semibold">{% if resource.uploaded_by %}{{ resource.uploaded_by.display_name }}{% else %}MentorGlow team{% endif %}</div>
+      </div>
+      {% if resource.file %}
+        <a class="btn btn-primary w-100 rounded-pill py-2 fw-semibold mb-2" href="{% url 'resources:download' resource.pk %}"><i class="bi bi-download me-2"></i>Download file</a>
+      {% endif %}
+      <a class="btn btn-outline-secondary w-100 rounded-pill" href="{% url 'resources:list' %}">Back to library</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your notes</h1>
+<a class="btn btn-primary mb-2" href="{% url 'learning:note_create' %}">New note</a>
+<ul class="list-group">
+  {% for n in notes %}<li class="list-group-item"><strong>{{ n.title }}</strong><p class="mb-0 small">{{ n.body|truncatewords:25 }}</p></li>{% empty %}<li class="list-group-item">No notes.</li>{% endfor %}
+</ul>
+{% endblock %}

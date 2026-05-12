@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Live session — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item"><a href="{% url 'bookings:calendar' %}">Bookings</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Meeting</li>
+  </ol>
+</nav>
+{% if booking and booking.status == 'approved' and room_name %}
+  <div class="row g-4 mb-4">
+    <div class="col-lg-8">
+      <h1 class="h3 fw-bold mg-page-title mb-2">Live session</h1>
+      <p class="text-muted mb-0">Jitsi provides HD video, screen sharing, chat, and device controls from the toolbar.</p>
+    </div>
+    <div class="col-lg-4 text-lg-end">
+      <span class="badge rounded-pill bg-success-subtle text-success px-3 py-2"><i class="bi bi-broadcast-pin me-1"></i>Approved session</span>
+    </div>
+  </div>
+  <div class="mg-meet-shell mb-3">
+    <div class="mg-meet-toolbar d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <span><i class="bi bi-shield-lock me-1"></i>Room <code class="text-white-50">{{ room_name }}</code></span>
+      <span class="small text-white-50">Need help? Open the <strong>⋯</strong> menu in Jitsi.</span>
+    </div>
+    <div id="meet" class="ratio ratio-16x9 bg-black" style="min-height: 420px;"></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card mg-card border-0 p-3 h-100">
+        <i class="bi bi-mic-mute fs-4 text-primary mb-2 d-block" aria-hidden="true"></i>
+        <strong class="d-block small">Mute when joining</strong>
+        <span class="small text-muted">Reduce echo for everyone.</span>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mg-card border-0 p-3 h-100">
+        <i class="bi bi-easel fs-4 text-primary mb-2 d-block" aria-hidden="true"></i>
+        <strong class="d-block small">Share your screen</strong>
+        <span class="small text-muted">Ideal for walking through assignments.</span>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card mg-card border-0 p-3 h-100">
+        <i class="bi bi-chat-text fs-4 text-primary mb-2 d-block" aria-hidden="true"></i>
+        <strong class="d-block small">Side chat</strong>
+        <span class="small text-muted">Drop links without interrupting audio.</span>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div class="text-center py-5">
+    <img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=600&q=80" alt="" class="rounded-4 shadow mb-4 w-100" style="max-width: 420px; object-fit: cover;">
+    <h1 class="h4 fw-bold">Meeting not available</h1>
+    <p class="text-muted mx-auto" style="max-width: 28rem;">This link is only active for approved bookings. Check your email for updates or return to the calendar.</p>
+    <a class="btn btn-primary rounded-pill mt-2" href="{% url 'bookings:calendar' %}">Back to calendar</a>
+  </div>
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+{% if booking and booking.status == 'approved' and room_name %}
+<script src="https://{{ jitsi_domain }}/external_api.js"></script>
+<script>
+  const domain = "{{ jitsi_domain }}";
+  const options = {
+    roomName: "{{ room_name|escapejs }}",
+    parentNode: document.querySelector("#meet"),
+    width: "100%",
+    height: "100%",
+    userInfo: { displayName: "{{ user.display_name|escapejs }}" }
+  };
+  new JitsiMeetExternalAPI(domain, options);
+</script>
+{% endif %}
+{% endblock %}

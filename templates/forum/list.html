@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Forum — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item active" aria-current="page">Discussion</li>
+  </ol>
+</nav>
+<div class="rounded-4 overflow-hidden mb-4 position-relative" style="min-height: 180px;">
+  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
+  <div class="position-relative p-4 p-lg-5 text-white d-flex flex-column justify-content-center h-100" style="min-height: 180px; background: linear-gradient(100deg, rgba(15,23,42,0.9) 40%, rgba(13,148,136,0.55) 100%);">
+    <h1 class="h3 fw-bold mb-2">Discussion forum</h1>
+    <p class="mb-0 small text-white-50 col-lg-7">Ask questions, share wins, and learn from peers — with moderation tools for a respectful space.</p>
+  </div>
+</div>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary rounded-pill px-4" href="{% url 'forum:create' %}"><i class="bi bi-plus-lg me-1"></i>New thread</a>
+  {% else %}
+    <a class="btn btn-primary rounded-pill px-4" href="{% url 'accounts:login' %}">Login to participate</a>
+  {% endif %}
+</div>
+<div class="vstack gap-3">
+  {% for t in threads %}
+    <article class="mg-comment-card d-flex gap-3 position-relative">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&h=120&fit=crop&q=80" alt="" class="rounded-3 flex-shrink-0 d-none d-sm-block" width="56" height="56" style="object-fit:cover;">
+      <div class="flex-grow-1 min-w-0">
+        <a class="text-decoration-none h5 fw-bold d-block text-body" href="{% url 'forum:thread' t.pk %}">{{ t.title }}</a>
+        <div class="small text-muted">Started by {{ t.author.display_name }} · {{ t.created_at|timesince }} ago</div>
+      </div>
+      <i class="bi bi-chevron-right text-muted d-none d-md-inline" aria-hidden="true"></i>
+    </article>
+  {% empty %}
+    {% if user.is_authenticated %}
+      {% url 'forum:create' as new_thread %}
+      {% include "partials/empty_state.html" with icon="bi-chat-square-text" title="No threads yet" message="Kick off the first conversation for your cohort." action_url=new_thread action_label="Start a thread" %}
+    {% else %}
+      {% include "partials/empty_state.html" with icon="bi-chat-square-text" title="No threads yet" message="Sign in to start the first discussion." %}
+    {% endif %}
+  {% endfor %}
+</div>
+{% include "pagination.html" %}
+{% endblock %}

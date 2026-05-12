@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Booking queue — MentorGlow{% endblock %}
+{% block content %}
+<nav class="mg-breadcrumb mb-3" aria-label="breadcrumb">
+  <ol class="breadcrumb mb-0 small">
+    <li class="breadcrumb-item"><a href="{% url 'dashboard:teacher_home' %}">Mentor desk</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Bookings</li>
+  </ol>
+</nav>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mg-page-title mb-1">Booking queue</h1>
+    <p class="text-muted mb-0">Approve or decline requests. Approved bookings generate a private Jitsi room.</p>
+  </div>
+  <a class="btn btn-outline-primary rounded-pill" href="{% url 'bookings:calendar' %}"><i class="bi bi-calendar3 me-1"></i>Calendar</a>
+</div>
+<div class="mg-table-wrap">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Slot</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <img src="https://images.unsplash.com/photo-1599566150163-64194ac292a7?w=80&h=80&fit=crop&q=80" alt="" class="rounded-circle d-none d-md-inline" width="36" height="36" style="object-fit:cover;">
+                <span class="fw-semibold">{{ b.student.display_name }}</span>
+              </div>
+            </td>
+            <td><span class="text-nowrap">{{ b.slot.start }}</span></td>
+            <td><span class="badge rounded-pill mg-badge-soft bg-secondary-subtle text-secondary">{{ b.get_status_display }}</span></td>
+            <td class="text-end text-nowrap">
+              {% if b.status == 'pending' %}
+                <a class="btn btn-sm btn-success rounded-pill" href="{% url 'bookings:approve' b.pk %}">Approve</a>
+                <a class="btn btn-sm btn-outline-danger rounded-pill" href="{% url 'bookings:reject' b.pk %}">Reject</a>
+              {% else %}
+                <span class="small text-muted">—</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-center text-muted py-5">No bookings in this view.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% include "pagination.html" %}
+{% endblock %}
